@@ -4,18 +4,23 @@ import { createDemoData } from '@/data/demo';
 const STORAGE_KEY = 'finance-personnelle-v1';
 const FinanceContext = createContext(null);
 
+const DEFAULT_SETTINGS = {
+  currency: 'EUR',
+  tax_rate: 0.25,
+  stability: 'stable',
+  savings_target: 0,
+  income_categories: ['Prestation', 'Consulting', 'Design'],
+  expense_categories: ['Logement', 'Alimentation', 'Logiciels', 'Loisirs', 'Transport'],
+  demo_seeded: false,
+};
+
 function createEmptyData() {
   return {
     revenus: [],
     depenses: [],
     clients: [],
     objectifs: [],
-    settings: {
-      currency: 'EUR',
-      tax_rate: 0.25,
-      stability: 'stable',
-      demo_seeded: false,
-    },
+    settings: { ...DEFAULT_SETTINGS },
   };
 }
 
@@ -26,9 +31,16 @@ function uid(prefix) {
 
 function normalizeData(value) {
   const empty = createEmptyData();
+  const objectifs = (value?.objectifs || []).map((goal) => ({
+    ...goal,
+    name: goal.name || goal.label || 'Objectif',
+    target_amount: goal.target_amount ?? goal.target ?? 0,
+    current_amount: goal.current_amount ?? goal.current ?? 0,
+  }));
   return {
     ...empty,
     ...value,
+    objectifs,
     settings: { ...empty.settings, ...value?.settings },
   };
 }
@@ -98,6 +110,28 @@ export function FinanceProvider({ children }) {
     })),
   }), []);
 
+  const objectifsApi = useMemo(() => ({
+    create: (values) => setData((previous) => ({
+      ...previous,
+      objectifs: [...previous.objectifs, { ...values, id: uid('objective') }],
+    })),
+    update: (id, values) => setData((previous) => ({
+      ...previous,
+      objectifs: previous.objectifs.map((goal) => goal.id === id ? { ...goal, ...values } : goal),
+    })),
+    remove: (id) => setData((previous) => ({
+      ...previous,
+      objectifs: previous.objectifs.filter((goal) => goal.id !== id),
+    })),
+  }), []);
+
+  const saveSettings = async (values) => {
+    setData((previous) => ({
+      ...previous,
+      settings: { ...previous.settings, ...values },
+    }));
+  };
+
   const seedDemo = async () => {
     setBusy(true);
     try {
@@ -123,6 +157,8 @@ export function FinanceProvider({ children }) {
     clientsApi,
     revenusApi,
     depensesApi,
+    objectifsApi,
+    saveSettings,
     seedDemo,
     clearDemo,
   };

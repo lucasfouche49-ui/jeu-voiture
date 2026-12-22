@@ -11,7 +11,7 @@ export function formatCurrency(value, currency = 'EUR') {
   }).format(toNumber(value));
 }
 
-export function formatDate(value) {
+export function formatDate(value, options = {}) {
   if (!value) return '—';
   const date = /^\d{4}-\d{2}-\d{2}$/.test(value)
     ? new Date(`${value}T12:00:00`)
@@ -21,5 +21,10 @@ export function formatDate(value) {
     day: '2-digit',
     month: 'short',
     year: 'numeric',
+    ...options,
   }).format(date);
+}
+
+export function formatDateLong(value) {
+  return formatDate(value, { day: 'numeric', month: 'long', year: 'numeric' });
 }

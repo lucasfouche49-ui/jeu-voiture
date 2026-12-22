@@ -1,16 +1,27 @@
 import { NavLink, Navigate, Route, Routes } from 'react-router-dom';
-import { ArrowDownLeft, ArrowUpRight, LayoutDashboard, Users, WalletCards } from 'lucide-react';
+import {
+  ArrowDownLeft, ArrowUpRight, LayoutDashboard, Settings, SlidersHorizontal,
+  Target, TrendingUp, Users, WalletCards,
+} from 'lucide-react';
 import { FinanceProvider } from '@/hooks/useFinance';
 import Dashboard from '@/pages/Dashboard';
 import Revenus from '@/pages/Revenus';
 import Depenses from '@/pages/Depenses';
 import Clients from '@/pages/Clients';
+import Objectifs from '@/pages/Objectifs';
+import Previsions from '@/pages/Previsions';
+import Simulateur from '@/pages/Simulateur';
+import Parametres from '@/pages/Parametres';
 
 const links = [
   { to: '/', label: 'Tableau de bord', icon: LayoutDashboard, end: true },
   { to: '/revenus', label: 'Revenus', icon: ArrowDownLeft },
   { to: '/depenses', label: 'Dépenses', icon: ArrowUpRight },
   { to: '/clients', label: 'Clients', icon: Users },
+  { to: '/objectifs', label: 'Objectifs', icon: Target },
+  { to: '/previsions', label: 'Prévisions', icon: TrendingUp },
+  { to: '/simulateur', label: 'Simulateur', icon: SlidersHorizontal },
+  { to: '/parametres', label: 'Paramètres', icon: Settings },
 ];
 
 export default function App() {
@@ -49,6 +60,10 @@ export default function App() {
             <Route path="/revenus" element={<Revenus />} />
             <Route path="/depenses" element={<Depenses />} />
             <Route path="/clients" element={<Clients />} />
+            <Route path="/objectifs" element={<Objectifs />} />
+            <Route path="/previsions" element={<Previsions />} />
+            <Route path="/simulateur" element={<Simulateur />} />
+            <Route path="/parametres" element={<Parametres />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </main>
