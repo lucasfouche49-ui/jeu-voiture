@@ -94,12 +94,21 @@ export function createDemoData() {
     depenses,
     clients,
     objectifs: [
-      { id: 'objective-safety', label: 'Fonds de sécurité', target: 10000, current: 6500 },
+      {
+        id: 'objective-safety',
+        name: 'Fonds de sécurité',
+        target_amount: 10000,
+        current_amount: 6500,
+        deadline: isoDate(8, 1),
+      },
     ],
     settings: {
       currency: 'EUR',
       tax_rate: 0.25,
       stability: 'stable',
+      savings_target: 500,
+      income_categories: ['Prestation', 'Consulting', 'Design'],
+      expense_categories: ['Logement', 'Alimentation', 'Logiciels', 'Loisirs', 'Transport'],
       demo_seeded: true,
     },
   };

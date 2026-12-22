@@ -2,6 +2,7 @@ const tones = {
   warn: 'border-warning/20 bg-warning/10 text-warning',
   expense: 'border-expense/20 bg-expense/10 text-expense',
   income: 'border-income/20 bg-income/10 text-income',
+  pro: 'border-primary/20 bg-primary/10 text-primary',
   neutral: 'border-border bg-secondary text-muted-foreground',
 };
 
